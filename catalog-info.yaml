@@ -5,13 +5,13 @@ metadata:
   title: Notifications Service
   description: Sends transactional email and SMS to customers (order confirmations, receipts, shipping updates) via Amazon SES and SNS
   annotations:
-    github.com/project-slug: vrabbi/aice-notifications-service
+    github.com/project-slug: vrabbi-backstage/aice-notifications-service
     aice.io/runtime: aws-lambda
     aice.io/capabilities: email, sms, customer notifications, transactional messages, order confirmation email, payment receipt, shipping update, message templates
     aws.amazon.com/lambda-function-name: notifications-service
   tags: [typescript, aws-lambda, email, sms]
   links:
-    - url: https://github.com/vrabbi/aice-notifications-service
+    - url: https://github.com/vrabbi-backstage/aice-notifications-service
       title: Repository
 spec:
   type: service

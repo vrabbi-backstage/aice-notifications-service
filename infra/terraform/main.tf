@@ -22,13 +22,13 @@ provider "aws" {
       system       = "shopflow"
       dependencyOf = "component:default/notifications-service"
       managed-by   = "terraform"
-      repo         = "github.com/vrabbi/aice-notifications-service"
+      repo         = "github.com/vrabbi-backstage/aice-notifications-service"
     }
   }
 }
 
 module "service" {
-  source = "git::https://github.com/vrabbi/aice-setup.git//terraform/modules/lambda-http-service?ref=main"
+  source = "git::https://github.com/vrabbi-backstage/aice-setup.git//terraform/modules/lambda-http-service?ref=main"
 
   name           = "notifications-service"
   description    = "Sends transactional email and SMS to customers (order confirmations, receipts, shipping updates)."
