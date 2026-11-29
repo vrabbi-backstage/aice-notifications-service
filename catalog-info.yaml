@@ -1,0 +1,37 @@
+apiVersion: backstage.io/v1alpha1
+kind: Component
+metadata:
+  name: notifications-service
+  title: Notifications Service
+  description: Sends transactional email and SMS to customers (order confirmations, receipts, shipping updates) via Amazon SES and SNS
+  annotations:
+    github.com/project-slug: vrabbi/aice-notifications-service
+    aice.io/runtime: aws-lambda
+    aice.io/capabilities: email, sms, customer notifications, transactional messages, order confirmation email, payment receipt, shipping update, message templates
+    aws.amazon.com/lambda-function-name: notifications-service
+  tags: [typescript, aws-lambda, email, sms]
+  links:
+    - url: https://github.com/vrabbi/aice-notifications-service
+      title: Repository
+spec:
+  type: service
+  lifecycle: production
+  owner: team-comms
+  system: shopflow
+  providesApis: [notifications-api]
+---
+apiVersion: backstage.io/v1alpha1
+kind: API
+metadata:
+  name: notifications-api
+  title: Notifications API
+  description: Send transactional email and SMS to customers from approved templates.
+  annotations:
+    aice.io/base-url-env: NOTIFICATIONS_API_URL
+spec:
+  type: openapi
+  lifecycle: production
+  owner: team-comms
+  system: shopflow
+  definition:
+    $text: ./openapi.yaml

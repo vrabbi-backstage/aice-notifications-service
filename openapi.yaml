@@ -1,0 +1,77 @@
+openapi: 3.1.0
+info:
+  title: Notifications API
+  version: 1.2.0
+  description: Send transactional email and SMS to customers from approved templates.
+  x-backstage-api: notifications-api
+  x-base-url-env: NOTIFICATIONS_API_URL
+servers:
+  - url: https://notifications.api.shopflow.example
+paths:
+  /notifications:
+    post:
+      operationId: sendNotification
+      summary: Send a transactional email or SMS using a template (order confirmation, receipt, shipping update)
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/SendNotificationRequest' }
+      responses:
+        '202':
+          description: Accepted for delivery
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/Notification' }
+        '400': { description: Invalid request or unknown template }
+  /notifications/{notificationId}:
+    get:
+      operationId: getNotification
+      summary: Get delivery status of a notification
+      parameters:
+        - { in: path, name: notificationId, required: true, schema: { type: string } }
+      responses:
+        '200':
+          description: Notification
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/Notification' }
+        '404': { description: Not found }
+  /templates:
+    get:
+      operationId: listTemplates
+      summary: List available message templates and their required data fields
+      responses:
+        '200':
+          description: Templates
+          content:
+            application/json:
+              schema:
+                type: array
+                items: { $ref: '#/components/schemas/Template' }
+components:
+  schemas:
+    SendNotificationRequest:
+      type: object
+      required: [channel, recipient, template]
+      properties:
+        channel: { type: string, enum: [email, sms] }
+        recipient: { type: string, description: Email address or E.164 phone number }
+        template: { type: string, description: 'Template id, e.g. order-confirmation, payment-receipt, shipping-update' }
+        data: { type: object, additionalProperties: true, description: Values for the template placeholders }
+        idempotencyKey: { type: string }
+    Notification:
+      type: object
+      properties:
+        id: { type: string }
+        channel: { type: string }
+        recipient: { type: string }
+        template: { type: string }
+        status: { type: string, enum: [queued, sent, failed] }
+        createdAt: { type: string, format: date-time }
+    Template:
+      type: object
+      properties:
+        id: { type: string }
+        channels: { type: array, items: { type: string } }
+        requiredData: { type: array, items: { type: string } }
